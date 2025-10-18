@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %} Detalle Producto {% endblock title %}
+{% block css %}
+{% endblock css %}
+
+{% block main %}
+<section class="py-5 text-center container">
+    <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <h1 class="fw-light">{{ producto.nombre }}</h1>
+            <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+            <p><strong>Stock:</strong> {{ producto.stock }}</p>
+            <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" class="img-fluid mt-3">
+            {% else %}
+                <p>No hay imagen disponible.</p>
+            {% endif %}
+
+            </div>
+            <hr>
+            <h5>Descripción del producto</h5>
+            <p class="lead text-muted">{{ producto.descripcion }}</p>
+            <div class="mt-4">
+            <a href="{% url 'main' %}" class="btn btn-dark">Página Principal</a>
+            <a href="#" class="btn btn-danger ms-2">Comprar</a>
+      </div>
+        </div>
+    </div>
+</section>
+{% endblock main %}

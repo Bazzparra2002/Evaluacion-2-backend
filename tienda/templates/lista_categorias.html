@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Categorías disponibles{% endblock title %}
+
+{% block main %}
+<section class="py-5 text-center container">
+  <h1 class="fw-light">CATEGORIAS</h1>
+</section>
+
+<div class="container">
+  <div class="row">
+    {% for categoria in categorias %}
+    <div class="col-md-4 mb-3">
+      <a href="{% url 'categoria' categoria.nombre %}" class="btn btn-outline-primary w-100">
+        {{ categoria.nombre }}
+      </a>
+    </div>
+    {% empty %}
+    <p>No hay categorias disponibles.</p>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4">
+    <a href="{% url 'main' %}" class="btn btn-secondary">Volver a la página principal</a>
+  </div>
+</div>
+{% endblock main %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ categoria.nombre }}{% endblock title %}
+{% block main %}
+<section class="py-5 text-center container">
+  <h1 class="fw-light">{{ categoria.nombre }}</h1>
+</section>
+
+<div class="container">
+  <div class="row">
+    {% if productos %}
+      {% for p in productos %}
+        <div class="col-md-4 mb-3">
+          <div class="card shadow-sm">
+            {% if p.imagen %}
+              <img src="{{ p.imagen }}" class="card-img-top" style="height:300px;object-fit:cover;">
+            {% endif %}           
+            <div class="card-body">
+              <h5 class="card-title">{{ p.nombre }}</h5>
+              <p class="card-text">{{ p.precio }}</p>
+
+              <a href="{% url 'detalle' p.id %}" class="btn btn-primary">Comprar</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No hay productos en esta categoría.</p>
+    {% endif %}
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{% url 'main' %}" class="btn btn-secondary">Volver a la pagina principal</a>
+  </div>
+</div>
+{% endblock main %}
